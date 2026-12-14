@@ -10,13 +10,15 @@ An insurance reporting team wants to understand why medical charges vary across 
 
 ## Results
 
-![Mean medical charges by smoking status and region](charges.png)
-
 ### The average hides a wide range of charges
 
 The mean charge was $13,270, while the median was $9,382. Half of the records fell between $4,740 and $16,640. Reporting the median alongside the mean helps readers see how higher charges affect the overall average.
 
 ### Smoking status and region
+
+![Pair plot of age, BMI and medical charges by smoking status. Blue represents smokers and orange represents non-smokers.](images/smoking-status-pairplot.webp)
+
+In the bottom-left panel, charges generally rise with age. At similar ages, many of the highest charges fall in the group shown in blue (smokers).
 
 | Group | Records | Mean charges |
 |---|---:|---:|
@@ -33,7 +35,9 @@ The difference in average charges by smoking status was $23,616. The Southeast a
 
 ### Age, BMI and children
 
-Age had the strongest linear association with charges among the numeric characteristics in the heatmap. BMI showed a weaker positive association, and the number of children showed little linear association. The pair plot separates records by smoking status to show how these patterns overlap.
+![Correlation matrix for age, BMI, number of children and medical charges.](images/charges-correlation.webp)
+
+The bottom row shows that charges had a stronger linear association with age (r = 0.30) than with BMI (r = 0.20) or number of children (r = 0.068). Smoking status appears in the pair plot and is excluded from this numeric matrix.
 
 ## Data and methods
 
@@ -43,7 +47,7 @@ I used the [US Health Insurance Dataset](https://www.kaggle.com/datasets/teertha
 2. Used a Seaborn correlation heatmap and pair plot to explore relationships among the variables.
 3. Grouped charges by smoking status and region, then compared the means.
 
-The summary chart uses the aggregate results saved in the original notebook. Charges are the amounts recorded in this sample. They do not establish premiums, claims paid or individual out-of-pocket costs.
+Both charts come from my original notebook analysis. Charges are the amounts recorded in this sample. They do not establish premiums, claims paid or individual out-of-pocket costs.
 
 ## Reporting recommendations and next steps
 
